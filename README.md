@@ -79,7 +79,7 @@ On the host (already running the Pointy WebSocket service):
 
 ```bash
 # After the zone is Active — routes DNS + refreshes tunnel ingress:
-~/git/cloudflared-setup/setup-pointy-website.sh
+~/git/docker/cloudflared/setup-pointy-website.sh
 
 # Production serves ~/git/pointy.website-live (a checkout of origin/main),
 # not whatever branch this working tree is on. A timer fetches main every
@@ -88,7 +88,7 @@ On the host (already running the Pointy WebSocket service):
 sudo systemctl enable --now pointy-publish-live.timer
 ```
 
-Tunnel config: `cloudflared-setup/pointing-showdown.yml`  
+Tunnel config: `~/git/docker/cloudflared/pointing-showdown.yml`  
 (`pointing-ws.tyler.cloud` and `ws.pointy.website` both hit `:3333`).
 
 See `.env.example` and `server/pointing-blackjack.service.example`.
